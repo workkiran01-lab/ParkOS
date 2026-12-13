@@ -1,6 +1,11 @@
+import { friendlyError } from '@/lib/errors'
+
 type ErrorFallbackProps = {
-  error: Error
+  // Route loaders and components can throw anything, not only Error.
+  error: unknown
 }
+
+const FALLBACK_MESSAGE = 'An unexpected error occurred. Please try again.'
 
 export function ErrorFallback({ error }: ErrorFallbackProps) {
   return (
@@ -9,7 +14,7 @@ export function ErrorFallback({ error }: ErrorFallbackProps) {
         Something went wrong
       </h1>
       <p className="max-w-md text-center text-sm text-gray-500">
-        {error.message}
+        {friendlyError(error, FALLBACK_MESSAGE)}
       </p>
       <button
         type="button"
